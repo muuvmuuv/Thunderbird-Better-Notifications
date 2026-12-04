@@ -64,14 +64,7 @@ notifications, accounts, imap
 Better Notifications does not collect, send or share any data and makes no network requests. To show a notification it reads the sender and subject of new messages and the names of your accounts and folders, and this stays inside Thunderbird. Your settings are kept in the add-on's own storage in your Thunderbird profile.
 ```
 
-**Release notes for 0.3.0**
-```text
-First release on addons.thunderbird.net.
-
-- Notifications for new mail per account, with an inherit, on or off override per folder
-- One grouped notification when several messages arrive in a folder at once
-- Works with Thunderbird 142 and newer
-```
+**Release notes:** the version's section from `CHANGELOG.md`.
 
 **Notes to reviewer** (English only, for the ATN reviewers)
 ```text
@@ -108,11 +101,4 @@ benachrichtigungen, konten, imap
 Better Notifications sammelt, sendet oder teilt keine Daten und baut keine Netzwerkverbindungen auf. Um eine Benachrichtigung anzuzeigen, liest das Add-on Absender und Betreff neuer Nachrichten sowie die Namen Ihrer Konten und Ordner. Diese Angaben verlassen Thunderbird nicht. Ihre Einstellungen liegen im eigenen Speicher des Add-ons in Ihrem Thunderbird-Profil.
 ```
 
-**Versionshinweise für 0.3.0**
-```text
-Erste Version auf addons.thunderbird.net.
-
-- Benachrichtigungen für neue E-Mails pro Konto, mit Ausnahmen für einzelne Ordner
-- Eine gemeinsame Benachrichtigung, wenn mehrere Nachrichten auf einmal in einem Ordner eintreffen
-- Läuft mit Thunderbird 142 und neuer
-```
+**Versionshinweise:** der Abschnitt der Version aus `CHANGELOG.md`.

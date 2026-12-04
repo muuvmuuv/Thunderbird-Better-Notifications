@@ -46,7 +46,7 @@ The add-on uses the `accountsRead`, `messagesRead`, `notifications` and `storage
 
 - Load the add-on from source: Tools › Developer Tools › Debug Add-ons › Load Temporary Add-on, then pick `manifest.json`.
 - Run the tests with `node --test`.
-- To release, bump `version` in `manifest.json`, commit, then tag and push `v<version>`. The release workflow checks that tag and version match, runs the tests and attaches `better-notifications.xpi` to a GitHub release.
+- To release, bump `version` in `manifest.json`, add its section to `CHANGELOG.md`, commit, then tag and push `v<version>`. The release workflow checks that tag and version match, runs the tests and attaches `better-notifications.xpi` to a GitHub release.
 - Listing texts for addons.thunderbird.net are in `STORE.md`.
 
 ## License
