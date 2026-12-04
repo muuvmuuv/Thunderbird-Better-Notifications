@@ -27,7 +27,7 @@ jobs:
       - run: node --test
 
       - name: Build the add-on
-        run: zip -r -X better-notifications.xpi manifest.json background.js config.js api options icons LICENSE
+        run: zip -r -X better-notifications.xpi manifest.json background.js config.js options icons LICENSE
 
       - name: Publish the release
         env:

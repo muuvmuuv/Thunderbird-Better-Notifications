@@ -1,7 +1,7 @@
 // Run with `node --test`. Not part of the packaged add-on.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { accountNotifies, countsInBadge, isIgnoredFolder, senderName, shouldNotify } from "./config.js";
+import { accountNotifies, isIgnoredFolder, senderName, shouldNotify } from "./config.js";
 
 const inbox = { accountId: "account1", path: "/INBOX", specialUse: ["inbox"] };
 const lists = { accountId: "account1", path: "/INBOX/Lists", specialUse: [] };
@@ -36,11 +36,4 @@ test("accountNotifies falls back to defaultEnabled", () => {
   assert.equal(accountNotifies(config, "account1"), true);
   assert.equal(accountNotifies(config, "account2"), false);
   assert.equal(accountNotifies(config, "account3"), false);
-});
-
-test("countsInBadge defaults to counted, independent of notifications", () => {
-  const config = { defaultEnabled: false, accounts: { account1: { enabled: false }, account2: { enabled: true, badge: false } } };
-  assert.equal(countsInBadge(config, "account1"), true);
-  assert.equal(countsInBadge(config, "account2"), false);
-  assert.equal(countsInBadge(config, "account3"), true);
 });

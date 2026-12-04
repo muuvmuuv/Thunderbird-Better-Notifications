@@ -1,28 +1,17 @@
 {
   "manifest_version": 3,
   "name": "Better Notifications",
-  "version": "0.2.2",
-  "description": "New mail notifications and app icon badge per account and folder.",
+  "version": "0.3.0",
+  "description": "New mail notifications per account and folder.",
   "browser_specific_settings": {
     "gecko": {
       "id": "better-notifications@marvin.digital",
-      "strict_min_version": "142.0",
-      "strict_max_version": "159.*"
+      "strict_min_version": "142.0"
     }
   },
   "icons": { "48": "icons/icon-48.png", "96": "icons/icon-96.png" },
   "permissions": ["accountsRead", "messagesRead", "notifications", "storage"],
   "background": { "scripts": ["background.js"], "type": "module" },
   "options_ui": { "page": "options/options.html" },
-  "homepage_url": "https://github.com/muuvmuuv/Thunderbird-Better-Notifications",
-  "experiment_apis": {
-    "unreadBadge": {
-      "schema": "api/unreadBadge/schema.json",
-      "parent": {
-        "scopes": ["addon_parent"],
-        "paths": [["unreadBadge"]],
-        "script": "api/unreadBadge/implementation.js"
-      }
-    }
-  }
+  "homepage_url": "https://github.com/muuvmuuv/Thunderbird-Better-Notifications"
 }

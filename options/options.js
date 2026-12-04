@@ -1,4 +1,4 @@
-import { accountNotifies, countsInBadge, isIgnoredFolder, loadConfig, saveConfig } from "../config.js";
+import { accountNotifies, isIgnoredFolder, loadConfig, saveConfig } from "../config.js";
 
 const config = await loadConfig();
 
@@ -47,13 +47,6 @@ function renderAccount(account) {
   notify.dataset.accountId = account.id;
   notify.addEventListener("change", async () => {
     settingsFor(account.id).enabled = notify.checked;
-    await save();
-  });
-
-  const badge = node.querySelector(".account-badge");
-  badge.checked = countsInBadge(config, account.id);
-  badge.addEventListener("change", async () => {
-    settingsFor(account.id).badge = badge.checked;
     await save();
   });
 

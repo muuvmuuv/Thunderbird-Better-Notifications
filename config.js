@@ -5,9 +5,9 @@
 
 /**
  * Settings used for every key `storage.local` does not hold yet. `accounts`
- * maps an account ID to `{ enabled, badge, folders }`, where `folders` maps a
- * folder path to an on/off notification override. Unset keys fall back as
- * `accountNotifies`, `countsInBadge` and `shouldNotify` describe.
+ * maps an account ID to `{ enabled, folders }`, where `folders` maps a folder
+ * path to an on/off notification override. Unset keys fall back as
+ * `accountNotifies` and `shouldNotify` describe.
  */
 export const DEFAULTS = {
   defaultEnabled: true,
@@ -31,11 +31,6 @@ export async function saveConfig(config) {
 /** Whether an account notifies: its own setting, else `defaultEnabled`. */
 export function accountNotifies(config, accountId) {
   return config.accounts[accountId]?.enabled ?? config.defaultEnabled;
-}
-
-/** Whether an account's unread mail counts toward the app icon badge; unset counts, as in Thunderbird itself. */
-export function countsInBadge(config, accountId) {
-  return config.accounts[accountId]?.badge ?? true;
 }
 
 /**

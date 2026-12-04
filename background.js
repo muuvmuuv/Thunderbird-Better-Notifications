@@ -1,4 +1,4 @@
-import { countsInBadge, isIgnoredFolder, loadConfig, senderName, shouldNotify } from "./config.js";
+import { isIgnoredFolder, loadConfig, senderName, shouldNotify } from "./config.js";
 
 const ICON = "icons/icon-96.png";
 
@@ -10,27 +10,6 @@ const SUMMARY_SUBJECTS = 3;
 // out of the inbox notifies too.
 messenger.messages.onNewMailReceived.addListener(onNewMail, true);
 messenger.notifications.onClicked.addListener(onNotificationClicked);
-messenger.storage.local.onChanged.addListener(updateBadgeFilter);
-messenger.accounts.onCreated.addListener(updateBadgeFilter);
-
-// The event page starts on its own only on install, update and enable; an
-// onStartup listener makes Thunderbird start it at launch too. The badge
-// experiment loses its filter whenever the add-on stops, so every start of the
-// page pushes it again.
-messenger.runtime.onStartup.addListener(() => {});
-updateBadgeFilter();
-
-/** Hands the accounts left out of the badge to the badge experiment, which recounts the app icon badge. */
-async function updateBadgeFilter() {
-  try {
-    const config = await loadConfig();
-    const accounts = await messenger.accounts.list();
-    const excluded = accounts.filter((account) => !countsInBadge(config, account.id));
-    await messenger.unreadBadge.setExcludedAccounts(excluded.map((account) => account.id));
-  } catch (error) {
-    console.error("Better Notifications: updating the badge filter failed", error);
-  }
-}
 
 async function onNewMail(folder, list) {
   try {
